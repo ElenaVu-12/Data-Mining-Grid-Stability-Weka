@@ -62,3 +62,57 @@ row_tuples = [
 duplicate_count = len(row_tuples) - len(set(row_tuples))
 
 print("Total duplicate records:", duplicate_count)
+
+
+import math
+
+# Step 4: Check invalid values
+
+print("\n--- Invalid Values Checking ---")
+
+numeric_columns = [col for col in columns if col != "stabf"]
+
+invalid_counts = {}
+
+# Check numeric attributes
+for column in numeric_columns:
+    invalid_count = 0
+
+    for row in rows:
+        value = row[column]
+
+        # Missing values were checked in Step 2
+        if value is None or value.strip() == "":
+            continue
+
+        try:
+            number = float(value)
+
+            if not math.isfinite(number):
+                invalid_count += 1
+
+        except ValueError:
+            invalid_count += 1
+
+    invalid_counts[column] = invalid_count
+
+# Check class labels
+valid_labels = {"stable", "unstable"}
+
+invalid_labels = sum(
+    1 for row in rows
+    if row["stabf"] is not None
+    and row["stabf"].strip() != ""
+    and row["stabf"] not in valid_labels
+)
+
+# Display results
+for column, count in invalid_counts.items():
+    print(f"{column}: {count} invalid values")
+
+print("stabf:", invalid_labels, "invalid labels")
+
+print(
+    "\nTotal invalid values:",
+    sum(invalid_counts.values()) + invalid_labels
+)
