@@ -46,3 +46,19 @@ for column, count in missing_counts.items():
     print(f"{column}: {count} missing values")
 
 print("\nTotal missing values:", sum(missing_counts.values()))
+
+
+# Step 3: Check duplicate records
+
+print("\n--- Duplicate Records Checking ---")
+
+# Convert each row into a tuple for comparison
+row_tuples = [
+    tuple(row[column] for column in columns)
+    for row in rows
+]
+
+# Count duplicate records
+duplicate_count = len(row_tuples) - len(set(row_tuples))
+
+print("Total duplicate records:", duplicate_count)
