@@ -116,3 +116,32 @@ print(
     "\nTotal invalid values:",
     sum(invalid_counts.values()) + invalid_labels
 )
+
+
+# Step 5: Check power consistency
+
+print("\n--- Power Consistency Checking ---")
+
+inconsistent_count = 0
+max_difference = 0
+
+for row in rows:
+    p1 = float(row["p1"])
+    p2 = float(row["p2"])
+    p3 = float(row["p3"])
+    p4 = float(row["p4"])
+
+    # Calculate the expected value of p1
+    expected_p1 = -(p2 + p3 + p4)
+
+    # Calculate the difference
+    difference = abs(p1 - expected_p1)
+
+    max_difference = max(max_difference, difference)
+
+    # Allow a small floating-point tolerance
+    if difference > 1e-6:
+        inconsistent_count += 1
+
+print("Inconsistent records:", inconsistent_count)
+print("Maximum difference:", max_difference)
