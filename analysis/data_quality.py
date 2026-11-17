@@ -1,16 +1,25 @@
 
-import pandas as pd
+import csv
 
-# Load the original dataset
-df = pd.read_csv("data/raw/Data_for_UCI_named.csv")
+# Read the raw dataset
+with open(
+    "data/raw/Data_for_UCI_named.csv",
+    "r",
+    encoding="utf-8-sig"
+) as file:
+    reader = csv.DictReader(file)
 
-# Check dataset dimensions
-print("Dataset shape:", df.shape)
+    columns = reader.fieldnames
+    rows = list(reader)
+
+# Display dataset dimensions
+print("Dataset shape:", (len(rows), len(columns)))
+
+# Display attribute names
+print("\nColumn names:")
+print(columns)
 
 # Display the first five records
 print("\nFirst 5 rows:")
-print(df.head())
-
-# Check column names and data types
-print("\nDataset information:")
-df.info()
+for row in rows[:5]:
+    print(row)
