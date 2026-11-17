@@ -171,3 +171,47 @@ for row in rows:
 
 print("Label mismatches:", mismatch_count)
 print("Zero stability values:", zero_count)
+
+
+# Step 7: Outlier Detection using IQR
+
+print("\n--- Outlier Detection (IQR Method) ---")
+
+# Calculate percentile using linear interpolation
+def percentile(values, p):
+    values = sorted(values)
+    n = len(values)
+
+    if n == 0:
+        raise ValueError("Cannot calculate percentile of empty data")
+
+    position = (n - 1) * p
+    lower = int(position)
+    upper = min(lower + 1, n - 1)
+
+    fraction = position - lower
+
+    return (
+        values[lower] * (1 - fraction)
+        + values[upper] * fraction
+    )
+
+
+# Check all numeric attributes in the raw dataset
+for column in numeric_columns:
+    values = [float(row[column]) for row in rows]
+
+    q1 = percentile(values, 0.25)
+    q3 = percentile(values, 0.75)
+
+    iqr = q3 - q1
+
+    lower_bound = q1 - 1.5 * iqr
+    upper_bound = q3 + 1.5 * iqr
+
+    outlier_count = sum(
+        1 for value in values
+        if value < lower_bound or value > upper_bound
+    )
+
+    print(f"{column}: {outlier_count} outliers")
