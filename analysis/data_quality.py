@@ -145,3 +145,29 @@ for row in rows:
 
 print("Inconsistent records:", inconsistent_count)
 print("Maximum difference:", max_difference)
+
+
+# Step 6: Check target consistency
+
+print("\n--- Target Consistency Checking ---")
+
+mismatch_count = 0
+zero_count = 0
+
+for row in rows:
+    stab = float(row["stab"])
+    actual_label = row["stabf"].strip()
+
+    if stab < 0:
+        expected_label = "stable"
+    elif stab > 0:
+        expected_label = "unstable"
+    else:
+        zero_count += 1
+        continue
+
+    if actual_label != expected_label:
+        mismatch_count += 1
+
+print("Label mismatches:", mismatch_count)
+print("Zero stability values:", zero_count)
