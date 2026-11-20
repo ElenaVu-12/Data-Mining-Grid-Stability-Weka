@@ -6,7 +6,7 @@ The Electrical Grid Stability Simulated Data dataset contains 10,000 records and
 
 ## 2. Data Quality Assessment
 
-The following checks were performed on the original dataset:
+The dataset was examined using Java to identify missing values, duplicate records, invalid values, power inconsistencies, target label mismatches, and statistical outliers.
 
 | Quality Check | Result |
 |---|---|
@@ -16,33 +16,34 @@ The following checks were performed on the original dataset:
 | Power Consistency Violations | 0 |
 | Target Label Mismatches | 0 |
 | Zero Stability Values | 0 |
-| Outliers (IQR Method) | 0 |
+| Outliers (1.5 × IQR) | 1 (`p1`) |
 
 ### Power Consistency
 
-The dataset was checked using the relationship:
+The power attributes were checked using the equation:
 
 `p1 = -(p2 + p3 + p4)`
 
-All records satisfied this relationship within a tolerance of `1e-6`. The maximum absolute difference was approximately `6.22e-15`, which can be attributed to floating-point precision.
+No records violated the equation within the specified tolerance of `1e-6`.
 
 ### Target Consistency
 
-The stability labels were checked against the numerical stability values:
-
-- `stab < 0`: stable
-- `stab > 0`: unstable
-
-No label mismatches or zero stability values were found.
+The categorical target `stabf` was verified against the numerical stability value `stab`. No mismatches or zero stability values were detected.
 
 ### Outlier Detection
 
-The IQR method with a multiplier of 1.5 was applied to all 13 numerical attributes. No values were identified outside the calculated IQR bounds.
+The 1.5 × IQR method was applied to all 13 numerical attributes.
+
+One outlier was detected in `p1`, with a value of approximately 1.58259, below the lower bound of 1.62212.
+
+The record was retained because it satisfies the power consistency constraint, and there is insufficient evidence to classify it as an invalid observation.
 
 ## 3. Conclusion
 
-The dataset passed all performed data quality checks. No missing values, duplicate records, invalid values, or IQR outliers were detected. Therefore, no row removal or missing-value imputation is required based on these findings.
+The dataset passed the missing-value, duplicate, invalid-value, power-consistency, and target-consistency checks. One statistical outlier was detected in `p1`.
 
-For the classification task, `stab` will be excluded to prevent target leakage, while `p1` will be excluded because it is mathematically redundant. The resulting model dataset will contain 11 numerical features and one nominal target (`stabf`).
+No records were removed, and no missing-value imputation was required.
+
+For classification, `p1` will be excluded because it is mathematically redundant, while `stab` will be excluded to prevent target leakage.
 
 The original dataset will remain unchanged.
