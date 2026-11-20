@@ -14,7 +14,7 @@ import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 
-public class EDAAnalyzer {
+public class ExploratoryAnalysis {
 
     public static void main(String[] args) throws Exception {
 
@@ -111,7 +111,7 @@ public class EDAAnalyzer {
         // Step 1.2: Class Distribution Visualization
 
         // Create output directory
-        Path outputDir = Path.of("results/eda");
+        Path outputDir = Path.of("outputs/figures/eda");
         Files.createDirectories(outputDir);
 
         // Create an image (900 x 450 pixels)
@@ -307,7 +307,10 @@ public class EDAAnalyzer {
         }
 
         // Save descriptive statistics
-        Path summaryPath = outputDir.resolve("feature_summary.csv");
+        Path metricsDir = Path.of("outputs/metrics");
+        Files.createDirectories(metricsDir);
+
+        Path summaryPath = metricsDir.resolve("feature_summary.csv");
 
         Files.writeString(summaryPath, summary.toString());
 
