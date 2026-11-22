@@ -1,7 +1,6 @@
-
 # Electrical Grid Stability Prediction
 
-Data Mining Project - IT160IU |  2026-2027
+Data Mining Project - IT160IU | 2026-2027
 
 ## Overview
 This project predicts electrical grid stability using
@@ -22,20 +21,16 @@ https://archive.ics.uci.edu/dataset/471/electrical+grid+stability+simulated+data
 2. Random Forest
 
 ## Technologies
-- Java
-- Weka
+- Java 17
+- Weka 3.8
 - Maven
-- Python (Preprocessing and EDA)
+- Python (EDA Visualization)
 
 ## Team Responsibilities
-- Hue Lan: Data Preprocessing, EDA, Feature Analysis
-- Quang Thinh: Java Framework, Logistic Regression
-- Minh Anh: Random Forest, Model Evaluation
+- Hue Lan (P1): Data Preprocessing, EDA, Feature Analysis
+- Quang Thinh (P2): Java Framework, Pipeline, Logistic Regression
+- Minh Anh (P3): Random Forest, Model Evaluation
 
-## Evaluation
-- Stratified 10-Fold Cross-Validation
-- Accuracy, Precision, Recall, F1-score, ROC-AUC
-- Training and Prediction Time
-
-## Project Status
-In Development
+## Build & Run
+```bash
+mvn clean compile
