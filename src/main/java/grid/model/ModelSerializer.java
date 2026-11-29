@@ -1,10 +1,10 @@
 package grid.model;
 
-import weka.classifiers.Classifier;
-import weka.core.SerializationHelper;
-
 import java.io.File;
 import java.io.FileNotFoundException;
+
+import weka.classifiers.Classifier;
+import weka.core.SerializationHelper;
 
 public class ModelSerializer {
 

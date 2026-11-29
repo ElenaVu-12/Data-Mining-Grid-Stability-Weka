@@ -32,5 +32,32 @@ https://archive.ics.uci.edu/dataset/471/electrical+grid+stability+simulated+data
 - Minh Anh (P3): Random Forest, Model Evaluation
 
 ## Build & Run
+
+### 1. Compile the Project
 ```bash
 mvn clean compile
+```
+
+### 2. CLI Commands (grid.Main)
+
+- Train & Save Models (train):
+```bash
+mvn exec:java "-Dexec.args=train data/processed/grid_clean.arff"
+```
+
+- Evaluate a Saved Model (test):
+```bash
+mvn exec:java "-Dexec.args=test outputs/models/LOGISTIC_REGRESSION.model data/processed/grid_clean.arff"
+mvn exec:java "-Dexec.args=test outputs/models/RANDOM_FOREST.model data/processed/grid_clean.arff"
+```
+
+- Run Stratified 10-Fold Cross-Validation (cv):
+```bash
+Run Stratified 10-Fold Cross-Validation (cv):
+```
+
+- Predict on New Instances (predict):
+```bash
+mvn exec:java "-Dexec.args=predict outputs/models/RANDOM_FOREST.model data/processed/grid_clean.arff 10"
+```
+
