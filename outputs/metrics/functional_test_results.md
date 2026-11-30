@@ -1,6 +1,6 @@
 # Functional & Integration Test Results (P2 — W2.6)
 
-**Tester:** Phạm Quang Thịnh (Person 2 — Java Framework & Pipeline Lead)  
+**Tester:** Phạm Quang Thịnh (Person 2) 
 **Environment:** Windows, JDK 17, Apache Maven 3.9.11, Weka 3.8.6  
 **Dataset:** `data/processed/grid_clean.arff` (10,000 instances, 12 features, binary target `stabf`, `stab` excluded)
 
