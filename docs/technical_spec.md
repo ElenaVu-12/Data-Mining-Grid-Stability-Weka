@@ -139,3 +139,39 @@ Use an **integration branch**, not direct merges into `main`, while the code is 
 
 **Team agreement:** P1 [pending] · P2 [pending] · P3 [pending]  
 **Last reviewed:** 30 November 2026
+
+## Week 1 Integration Verification (W1.12)
+
+**Test date:** November 30, 2026  
+**Integration branch:** `integration/week1`  
+**Environment:** Java 17, Weka 3.8.6, Maven
+
+### Integration Results
+
+The code from P1, P2, and P3 was successfully integrated and compiled using Maven.
+
+Both classifiers were evaluated using the processed ARFF dataset containing 10,000 instances and 11 numerical predictors.
+
+Evaluation used stratified 10-fold cross-validation with random seed 42.
+
+| Metric | Logistic Regression | Random Forest |
+|---|---:|---:|
+| Accuracy | 81.56% | 92.05% |
+| Precision (unstable) | 0.8401 | 0.9272 |
+| Recall (unstable) | 0.8781 | 0.9500 |
+| F1-score (unstable) | 0.8587 | 0.9385 |
+| ROC-AUC | 0.8904 | 0.9795 |
+
+The integrated evaluation successfully used the team's DataLoader, LogisticModel, RandomForestModel, and ModelEvaluator.
+
+### Serialization Verification
+
+Both trained classifiers were serialized to `.model` files and successfully deserialized.
+
+Probability predictions from the original and reloaded classifiers were compared on 20 instances per model. All comparisons passed with a numerical tolerance of `1e-12`.
+
+### Conclusion
+
+The first integrated baseline implementation successfully compiled, loaded the processed dataset, evaluated both classification models, and verified model serialization.
+
+The technical integration tests passed. Final integration into the main branch remains subject to team review.
