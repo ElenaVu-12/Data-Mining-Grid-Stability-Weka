@@ -6,11 +6,12 @@ import java.util.Random;
 import weka.classifiers.AbstractClassifier;
 import weka.classifiers.Classifier;
 import weka.classifiers.Evaluation;
-import weka.classifiers.functions.Logistic;
+import grid.model.LogisticModel;
 import weka.core.Attribute;
 import weka.core.Instance;
 import weka.core.Instances;
-import weka.core.converters.ConverterUtils.DataSource;
+
+import grid.data.DataLoader;
 
 public final class ModelEvaluator {
     private static final int FOLDS = 10;
@@ -80,8 +81,8 @@ public final class ModelEvaluator {
             throw new IllegalArgumentException("Usage: ModelEvaluator <cleaned.arff> [seed]");
         }
         int seed = args.length == 2 ? Integer.parseInt(args[1]) : 42;
-        Instances data = DataSource.read(args[0]);
-        evaluate(new Logistic(), data, seed);
+        Instances data = new DataLoader().load(args[0]);
+        evaluate(new LogisticModel(), data, seed);
         evaluate(RandomForestModel.create(seed), data, seed);
     }
 }
