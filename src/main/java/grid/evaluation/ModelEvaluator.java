@@ -6,6 +6,7 @@ import java.util.Random;
 import weka.classifiers.AbstractClassifier;
 import weka.classifiers.Classifier;
 import weka.classifiers.Evaluation;
+import weka.classifiers.trees.RandomForest;
 import grid.model.LogisticModel;
 import weka.core.Attribute;
 import weka.core.Instance;
@@ -76,6 +77,58 @@ public final class ModelEvaluator {
         return result;
     }
 
+    private static final class TunedRandomForest extends AbstractClassifier {
+    private static final long serialVersionUID = 1L;
+    private static final int INNER_FOLDS = 3;
+    private static final int[] MAX_DEPTHS = {0, 8, 16, 24};
+
+    private final int seed;
+    private RandomForest fittedModel;
+
+    private TunedRandomForest(int seed) {
+        this.seed = seed;
+    }
+
+    @Override
+    public void buildClassifier(Instances outerTrain) throws Exception {
+        int unstable = outerTrain.classAttribute().indexOfValue("unstable");
+        int bestDepth = 0;
+        double bestAuc = Double.NEGATIVE_INFINITY;
+
+        for (int depth : MAX_DEPTHS) {
+            RandomForest candidate = RandomForestModel.create(seed);
+            candidate.setMaxDepth(depth);
+
+            Evaluation innerResult = new Evaluation(outerTrain);
+            innerResult.crossValidateModel(
+                    candidate, outerTrain, INNER_FOLDS, new Random(seed));
+
+            double auc = innerResult.areaUnderROC(unstable);
+            if (Double.isFinite(auc) && auc > bestAuc) {
+                bestAuc = auc;
+                bestDepth = depth;
+            }
+        }
+
+        if (!Double.isFinite(bestAuc)) {
+            throw new IllegalStateException("Inner CV could not calculate ROC-AUC.");
+        }
+
+        fittedModel = RandomForestModel.create(seed);
+        fittedModel.setMaxDepth(bestDepth);
+        fittedModel.buildClassifier(outerTrain);
+
+        System.out.printf(Locale.ROOT,
+                "Selected maxDepth=%d | Inner ROC-AUC=%.4f%n",
+                bestDepth, bestAuc);
+    }
+
+    @Override
+    public double[] distributionForInstance(Instance instance) throws Exception {
+        return fittedModel.distributionForInstance(instance);
+    }
+}
+
     public static void main(String[] args) throws Exception {
         if (args.length < 1 || args.length > 2) {
             throw new IllegalArgumentException("Usage: ModelEvaluator <cleaned.arff> [seed]");
@@ -84,5 +137,6 @@ public final class ModelEvaluator {
         Instances data = new DataLoader().load(args[0]);
         evaluate(new LogisticModel(), data, seed);
         evaluate(RandomForestModel.create(seed), data, seed);
+        evaluate(new TunedRandomForest(seed), data, seed);
     }
 }

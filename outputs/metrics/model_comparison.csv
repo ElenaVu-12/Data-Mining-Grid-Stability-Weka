@@ -1,0 +1,4 @@
+model,accuracy_pct,precision_unstable,recall_unstable,f1_unstable,roc_auc_unstable,train_total_ms,predict_total_ms,train_includes_tuning
+Logistic Regression,81.56,0.8401,0.8781,0.8587,0.8904,1462.534,4.998,false
+Random Forest baseline,92.05,0.9272,0.9500,0.9385,0.9795,23213.828,336.235,false
+Random Forest tuned,91.96,0.9267,0.9491,0.9377,0.9793,265411.759,488.164,true
