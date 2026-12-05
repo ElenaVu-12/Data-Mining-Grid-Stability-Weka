@@ -24,7 +24,7 @@ https://archive.ics.uci.edu/dataset/471/electrical+grid+stability+simulated+data
 - Java 17
 - Weka 3.8
 - Maven
-- Python (EDA Visualization)
+- Java AWT / Java2D (EDA Visualization)
 
 ## Team Responsibilities
 - Hue Lan (P1): Data Preprocessing, EDA, Feature Analysis
@@ -53,7 +53,7 @@ mvn exec:java "-Dexec.args=test outputs/models/RANDOM_FOREST.model data/processe
 
 - Run Stratified 10-Fold Cross-Validation (cv):
 ```bash
-Run Stratified 10-Fold Cross-Validation (cv):
+mvn exec:java "-Dexec.args=cv data/processed/grid_clean.arff 42"
 ```
 
 - Predict on New Instances (predict):
