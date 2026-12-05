@@ -13,10 +13,10 @@ public class DataQuality {
 
         // Step 1: Get the CSV file path
         Path dataPath = Path.of(
-            args.length > 0
-                ? args[0]
-                : "data/raw/Data_for_UCI_named.csv"
-        );
+    args.length > 0
+        ? args[0]
+        : "data/raw/electrical_grid_stability.csv"
+);
 
         // Step 2: Read all lines from the CSV file
         List<String> lines = Files.readAllLines(dataPath);

@@ -173,6 +173,38 @@ public class FeatureAblationCharts {
                     x, y, 31, bottom - y, 5, 5);
             }
 
+            // Show accuracy above each experiment's bars
+double highestValue = Math.max(
+    r.accuracy(),
+    Math.max(r.f1() * 100, r.auc() * 100)
+);
+
+String accuracyLabel = String.format(
+    Locale.US, "Acc: %.2f%%", r.accuracy()
+);
+
+g.setFont(new Font("SansSerif", Font.BOLD, 14));
+
+// Highlight E2 (best observed accuracy)
+g.setColor(
+    r.id().equals("E2")
+        ? new Color(20, 130, 90)
+        : Color.DARK_GRAY
+);
+
+int labelWidth = g.getFontMetrics()
+        .stringWidth(accuracyLabel);
+
+int labelY = bottom - (int) Math.round(
+    highestValue * plotHeight / 100
+) - 12;
+
+g.drawString(
+    accuracyLabel,
+    center - labelWidth / 2,
+    labelY
+);
+
             g.setColor(Color.DARK_GRAY);
             g.setFont(new Font(
                 "SansSerif", Font.BOLD, 18));
@@ -199,7 +231,12 @@ public class FeatureAblationCharts {
         Graphics2D g = setup(image);
 
         title(g, "Impact of Removing Feature Groups",
-            "Accuracy change relative to E0 (92.05%)");
+    String.format(
+        Locale.US,
+        "Accuracy change relative to E0 (%.2f%%)",
+        results.get(0).accuracy()
+    )
+);
 
         int left = 180, right = 1300;
         int top = 170, bottom = 600;

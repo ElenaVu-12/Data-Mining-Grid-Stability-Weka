@@ -20,10 +20,10 @@ public class ExploratoryAnalysis {
 
         // Step 1: Load the raw dataset
         Path dataPath = Path.of(
-            args.length > 0
-                ? args[0]
-                : "data/raw/Data_for_UCI_named.csv"
-        );
+    args.length > 0
+        ? args[0]
+        : "data/raw/electrical_grid_stability.csv"
+);
 
         List<String> lines = Files.readAllLines(dataPath);
 
@@ -847,6 +847,28 @@ public class ExploratoryAnalysis {
         heatG.setColor(Color.BLACK);
         heatG.drawString("+1 Positive", 737, legendY + 17);
 
+        // Separate the three feature groups
+int[] boundaries = {4, 7};
+
+heatG.setColor(new Color(100, 100, 100));
+
+for (int b : boundaries) {
+    int x = heatmapX + b * heatmapCellSize;
+    int y = heatmapY + b * heatmapCellSize;
+
+    // Vertical separator
+    heatG.drawLine(
+        x, heatmapY,
+        x, heatmapY + featureCount * heatmapCellSize
+    );
+
+    // Horizontal separator
+    heatG.drawLine(
+        heatmapX, y,
+        heatmapX + featureCount * heatmapCellSize, y
+    );
+}
+
         // Save heatmap
         heatG.dispose();
 
@@ -1188,7 +1210,7 @@ private static void saveFeatureVsTargetChart(
 
             // Unstable point
             g.setColor(unstableColor);
-            g.fillOval(unstableX - 4, y - 4, 8, 8);
+            g.fillOval(unstableX - 6, y - 6, 12, 12);
 
             // Numerical comparison
             double difference = unstableMean - stableMean;
@@ -1208,9 +1230,14 @@ private static void saveFeatureVsTargetChart(
     g.setColor(Color.DARK_GRAY);
     g.setFont(new Font("Arial", Font.PLAIN, 13));
     g.drawString(
-        "Values are class means. Each feature group uses its own scale.",
-        75, 1065
-    );
+    "Diff = Unstable mean - Stable mean.",
+    75, 1045
+);
+
+g.drawString(
+    "Each feature group uses its own horizontal scale.",
+    75, 1070
+);
 
     g.dispose();
 
