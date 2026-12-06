@@ -26,15 +26,13 @@
 - Methods: getName(), createClassifier()
 
 ## 5. Evaluation Protocol
-- Stratified train/test split: 80/20
+- Evaluation method: Stratified 10-fold cross-validation
+- Dataset: data/processed/grid_clean.arff
 - Random seed: 42
-- Stratified 10-fold CV on training data
 - Positive class: unstable
 - Primary metric: F1-score (unstable)
 - Other metrics: Accuracy, Precision, Recall,
   ROC-AUC, Training Time, Prediction Time
-- Fit preprocessing only on the training data.
-- Keep the final test set independent.
 
 ## 6. Git Workflow
 - main: Reviewed, integrated code

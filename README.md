@@ -62,29 +62,3 @@ mvn exec:java "-Dexec.args=predict outputs/models/RANDOM_FOREST.model data/proce
 ```
 
 
-### 3. Stratified Train/Test Split (80/20)
-
-Generate reproducible training and testing datasets:
-
-```bash
-mvn compile exec:java "-Dexec.mainClass=grid.p1.TrainTestSplitter"
-```
-
-Output:
-- `data/processed/grid_train.arff` (8,000 instances)
-- `data/processed/grid_test.arff` (2,000 instances)
-
-Train models using the training set:
-
-```bash
-mvn exec:java "-Dexec.args=train data/processed/grid_train.arff"
-```
-
-Evaluate the saved models on the testing set:
-
-```bash
-mvn exec:java "-Dexec.args=test outputs/models/LOGISTIC_REGRESSION.model data/processed/grid_test.arff"
-mvn exec:java "-Dexec.args=test outputs/models/RANDOM_FOREST.model data/processed/grid_test.arff"
-```
-
-Note: The 80/20 holdout evaluation is separate from stratified 10-fold cross-validation.
